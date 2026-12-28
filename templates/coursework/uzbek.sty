@@ -4,7 +4,7 @@
 % Options: new (captions in the new alphabet), ng (keep ng together),
 %          names (hyphenate capitalised words).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{uzbek}[2026/12/28 v0.3 Uzbek (Latin) hyphenation and captions]
+\ProvidesPackage{uzbek}[2026/12/28 v0.4 Uzbek (Latin) hyphenation and captions]
 \newif\ifuzbek@new
 \DeclareOption{new}{\uzbek@newtrue}
 \DeclareOption{old}{\uzbek@newfalse}
@@ -23,35 +23,36 @@
 \lccode"2018="2018 \lccode"2019="2019 \lccode"02BB="02BB \lccode"02BC="02BC \lccode"27="27 \lccode"60="60
 % PATTERNS (written by patterns.py)
 \babelpatterns[uzbek]{%
- '1a '1e '1i '1o '1o' '1o` '1oʻ '1o‘ '1u '1ö .ch4b .ch4c .ch4d .ch4f .ch4g .ch4h .ch4j .ch4k .ch4l .ch4m .ch4n
- .ch4p .ch4q .ch4r .ch4s .ch4t .ch4v .ch4w .ch4x .ch4y .ch4z .o'6 .o`6 .oʻ6 .oʼ6 .o‘6 .o’6 .sh4b .sh4c .sh4d
- .sh4f .sh4g .sh4h .sh4j .sh4k .sh4l .sh4m .sh4n .sh4p .sh4q .sh4r .sh4s .sh4t .sh4v .sh4w .sh4x .sh4y .sh4z
- .sht4r .sk4b .sk4c .sk4d .sk4f .sk4g .sk4h .sk4j .sk4k .sk4l .sk4m .sk4n .sk4p .sk4q .sk4r .sk4s .sk4t .sk4v
- .sk4w .sk4x .sk4y .sk4z .sp4b .sp4c .sp4d .sp4f .sp4g .sp4h .sp4j .sp4k .sp4l .sp4m .sp4n .sp4p .sp4q .sp4r
- .sp4s .sp4t .sp4v .sp4w .sp4x .sp4y .sp4z .st4b .st4c .st4d .st4f .st4g .st4h .st4j .st4k .st4l .st4m .st4n
- .st4p .st4q .st4r .st4s .st4t .st4v .st4w .st4x .st4y .st4z .ç4b .ç4c .ç4d .ç4f .ç4g .ç4h .ç4j .ç4k .ç4l .ç4m
- .ç4n .ç4p .ç4q .ç4r .ç4s .ç4t .ç4v .ç4w .ç4x .ç4y .ç4z .ş4b .ş4c .ş4d .ş4f .ş4g .ş4h .ş4j .ş4k .ş4l .ş4m .ş4n
- .ş4p .ş4q .ş4r .ş4s .ş4t .ş4v .ş4w .ş4x .ş4y .ş4z .şt4r 1ba 1be 1bi 1bo 1bo' 1bo` 1boʻ 1bo‘ 1bu 1bö 1ca 1ce
- 1cha 1che 1chi 1cho 1cho' 1cho` 1choʻ 1cho‘ 1chu 1ci 1co 1co' 1co` 1coʻ 1co‘ 1cu 1cö 1da 1de 1di 1do 1do' 1do`
- 1doʻ 1do‘ 1du 1dö 1fa 1fe 1fi 1fo 1fo' 1fo` 1foʻ 1fo‘ 1fu 1fö 1g'2a 1g'2e 1g'2i 1g'2o 1g'2o' 1g'2u 1g2raf
- 1g2ramm 1g`2a 1g`2e 1g`2i 1g`2o 1g`2o` 1g`2u 1ga 1ge 1gi 1go 1go' 1go` 1goʻ 1go‘ 1gu 1gö 1gʻ2a 1gʻ2e 1gʻ2i
- 1gʻ2o 1gʻ2oʻ 1gʻ2u 1g‘2a 1g‘2e 1g‘2i 1g‘2o 1g‘2o‘ 1g‘2u 1ha 1he 1hi 1ho 1ho' 1ho` 1hoʻ 1ho‘ 1hu 1hö 1ja 1je
- 1ji 1jo 1jo' 1jo` 1joʻ 1jo‘ 1ju 1jö 1ka 1ke 1ki 1ko 1ko' 1ko` 1koʻ 1ko‘ 1ku 1kö 1la 1le 1li 1lo 1lo' 1lo` 1loʻ
- 1lo‘ 1lu 1lö 1ma 1me 1mi 1mo 1mo' 1mo` 1moʻ 1mo‘ 1mu 1mö 1na 1ne 1ni 1no 1no' 1no` 1noʻ 1no‘ 1nu 1nö 1pa 1pe
- 1pi 1po 1po' 1po` 1poʻ 1po‘ 1pu 1pö 1qa 1qe 1qi 1qo 1qo' 1qo` 1qoʻ 1qo‘ 1qu 1qö 1ra 1re 1ri 1ro 1ro' 1ro` 1roʻ
- 1ro‘ 1ru 1rö 1sa 1se 1sha 1she 1shi 1sho 1sho' 1sho` 1shoʻ 1sho‘ 1shu 1si 1so 1so' 1so` 1soʻ 1so‘ 1su 1sö 1ta
- 1te 1ti 1to 1to' 1to` 1toʻ 1to‘ 1tu 1tö 1va 1ve 1vi 1vo 1vo' 1vo` 1voʻ 1vo‘ 1vu 1vö 1wa 1we 1wi 1wo 1wo' 1wo`
- 1woʻ 1wo‘ 1wu 1wö 1xa 1xe 1xi 1xo 1xo' 1xo` 1xoʻ 1xo‘ 1xu 1xö 1ya 1ye 1yi 1yo 1yo' 1yo` 1yoʻ 1yo‘ 1yu 1yö 1za
- 1ze 1zi 1zo 1zo' 1zo` 1zoʻ 1zo‘ 1zu 1zö 1ça 1çe 1çi 1ço 1çu 1çö 1ğ2a 1ğ2e 1ğ2i 1ğ2o 1ğ2u 1ğ2ö 1şa 1şe 1şi 1şo
- 1şu 1şö 2' 2` 2ʻ 2ʼ 2‘ 2’ a1a a1e a1i a1o a1o' a1o` a1oʻ a1o‘ a1u a1ö b1s2t2r c2h e1a e1e e1i e1o e1o' e1o`
- e1oʻ e1o‘ e1u e1ö g'2o` g'2oʻ g'2o‘ g'2ö gʼ2a gʼ2e gʼ2i gʼ2o gʼ2o' gʼ2o` gʼ2oʻ gʼ2o‘ gʼ2u gʼ2ö g’2a g’2e g’2i
- g’2o g’2o' g’2o` g’2oʻ g’2o‘ g’2u g’2ö i1a i1e i1i i1o i1o' i1o` i1oʻ i1o‘ i1u i1ö k1t2r k4t3roq l1t2r l4t3roq
- m1b2r m1p2r m4p3roq n1d2r n1f2r n1k2r n1s2t2r n1t2r n4d3roq n4k3roq n4t3roq o'2a o'2e o'2i o'2o o'2o' o'2o`
- o'2oʻ o'2o‘ o'2u o'2ö o1a o1e o1i o1o o1o' o1o` o1oʻ o1o‘ o1u o1ö o`1o` o`2a o`2e o`2i o`2o o`2u oʻ1oʻ oʻ2a
- oʻ2e oʻ2i oʻ2o oʻ2u oʼ2a oʼ2e oʼ2i oʼ2o oʼ2o' oʼ2o` oʼ2oʻ oʼ2o‘ oʼ2u oʼ2ö o‘1o‘ o‘2a o‘2e o‘2i o‘2o o‘2u o’2a
- o’2e o’2i o’2o o’2o' o’2o` o’2oʻ o’2o‘ o’2u o’2ö s1k2r s1p2r s1t2r s2h s4t3roq sh4t3roq u1a u1e u1i u1o u1o'
- u1o` u1oʻ u1o‘ u1u u1ö ö1a ö1e ö1i ö1o ö1u ö1ö ş4t3roq ʼ1a ʼ1e ʼ1i ʼ1o ʼ1o' ʼ1o` ʼ1oʻ ʼ1o‘ ʼ1u ʼ1ö ’1a ’1e ’1i
- ’1o ’1o' ’1o` ’1oʻ ’1o‘ ’1u ’1ö}
+ '1a '1e '1i '1o '1o' '1o` '1oʻ '1o‘ '1u '1ö .bl4y .br4y .ch4b .ch4c .ch4d .ch4f .ch4g .ch4h .ch4j .ch4k .ch4l
+ .ch4m .ch4n .ch4p .ch4q .ch4r .ch4s .ch4t .ch4v .ch4w .ch4x .ch4y .ch4z .fl4y .gl4y .gr4y .kl4y .kn4y .kr4y
+ .o'6 .o`6 .oʻ6 .oʼ6 .o‘6 .o’6 .pl4y .sh4b .sh4c .sh4d .sh4f .sh4g .sh4h .sh4j .sh4k .sh4l .sh4m .sh4n .sh4p
+ .sh4q .sh4r .sh4s .sh4t .sh4v .sh4w .sh4x .sh4y .sh4z .shl4y .sht4r .sk4b .sk4c .sk4d .sk4f .sk4g .sk4h .sk4j
+ .sk4k .sk4l .sk4m .sk4n .sk4p .sk4q .sk4r .sk4s .sk4t .sk4v .sk4w .sk4x .sk4y .sk4z .sl4y .sp4b .sp4c .sp4d
+ .sp4f .sp4g .sp4h .sp4j .sp4k .sp4l .sp4m .sp4n .sp4p .sp4q .sp4r .sp4s .sp4t .sp4v .sp4w .sp4x .sp4y .sp4z
+ .st4b .st4c .st4d .st4f .st4g .st4h .st4j .st4k .st4l .st4m .st4n .st4p .st4q .st4r .st4s .st4t .st4v .st4w
+ .st4x .st4y .st4z .tr4y .ç4b .ç4c .ç4d .ç4f .ç4g .ç4h .ç4j .ç4k .ç4l .ç4m .ç4n .ç4p .ç4q .ç4r .ç4s .ç4t .ç4v
+ .ç4w .ç4x .ç4y .ç4z .ş4b .ş4c .ş4d .ş4f .ş4g .ş4h .ş4j .ş4k .ş4l .ş4m .ş4n .ş4p .ş4q .ş4r .ş4s .ş4t .ş4v .ş4w
+ .ş4x .ş4y .ş4z .şl4y .şt4r 1ba 1be 1bi 1bo 1bo' 1bo` 1boʻ 1bo‘ 1bu 1bö 1ca 1ce 1cha 1che 1chi 1cho 1cho' 1cho`
+ 1choʻ 1cho‘ 1chu 1ci 1co 1co' 1co` 1coʻ 1co‘ 1cu 1cö 1da 1de 1di 1do 1do' 1do` 1doʻ 1do‘ 1du 1dö 1fa 1fe 1fi
+ 1fo 1fo' 1fo` 1foʻ 1fo‘ 1fu 1fö 1g'2a 1g'2e 1g'2i 1g'2o 1g'2o' 1g'2u 1g2raf 1g2ramm 1g`2a 1g`2e 1g`2i 1g`2o
+ 1g`2o` 1g`2u 1ga 1ge 1gi 1go 1go' 1go` 1goʻ 1go‘ 1gu 1gö 1gʻ2a 1gʻ2e 1gʻ2i 1gʻ2o 1gʻ2oʻ 1gʻ2u 1g‘2a 1g‘2e
+ 1g‘2i 1g‘2o 1g‘2o‘ 1g‘2u 1ha 1he 1hi 1ho 1ho' 1ho` 1hoʻ 1ho‘ 1hu 1hö 1ja 1je 1ji 1jo 1jo' 1jo` 1joʻ 1jo‘ 1ju
+ 1jö 1ka 1ke 1ki 1ko 1ko' 1ko` 1koʻ 1ko‘ 1ku 1kö 1la 1le 1li 1lo 1lo' 1lo` 1loʻ 1lo‘ 1lu 1lö 1ma 1me 1mi 1mo
+ 1mo' 1mo` 1moʻ 1mo‘ 1mu 1mö 1na 1ne 1ni 1no 1no' 1no` 1noʻ 1no‘ 1nu 1nö 1pa 1pe 1pi 1po 1po' 1po` 1poʻ 1po‘
+ 1pu 1pö 1qa 1qe 1qi 1qo 1qo' 1qo` 1qoʻ 1qo‘ 1qu 1qö 1ra 1re 1ri 1ro 1ro' 1ro` 1roʻ 1ro‘ 1ru 1rö 1sa 1se 1sha
+ 1she 1shi 1sho 1sho' 1sho` 1shoʻ 1sho‘ 1shu 1si 1so 1so' 1so` 1soʻ 1so‘ 1su 1sö 1ta 1te 1ti 1to 1to' 1to` 1toʻ
+ 1to‘ 1tu 1tö 1va 1ve 1vi 1vo 1vo' 1vo` 1voʻ 1vo‘ 1vu 1vö 1wa 1we 1wi 1wo 1wo' 1wo` 1woʻ 1wo‘ 1wu 1wö 1xa 1xe
+ 1xi 1xo 1xo' 1xo` 1xoʻ 1xo‘ 1xu 1xö 1ya 1ye 1yi 1yo 1yo' 1yo` 1yoʻ 1yo‘ 1yu 1yö 1za 1ze 1zi 1zo 1zo' 1zo` 1zoʻ
+ 1zo‘ 1zu 1zö 1ça 1çe 1çi 1ço 1çu 1çö 1ğ2a 1ğ2e 1ğ2i 1ğ2o 1ğ2u 1ğ2ö 1şa 1şe 1şi 1şo 1şu 1şö 2' 2` 2ʻ 2ʼ 2‘ 2’
+ a1a a1e a1i a1o a1o' a1o` a1oʻ a1o‘ a1u a1ö b1s2t2r c2h e1a e1e e1i e1o e1o' e1o` e1oʻ e1o‘ e1u e1ö g'2o`
+ g'2oʻ g'2o‘ g'2ö gʼ2a gʼ2e gʼ2i gʼ2o gʼ2o' gʼ2o` gʼ2oʻ gʼ2o‘ gʼ2u gʼ2ö g’2a g’2e g’2i g’2o g’2o' g’2o` g’2oʻ
+ g’2o‘ g’2u g’2ö i1a i1e i1i i1o i1o' i1o` i1oʻ i1o‘ i1u i1ö k1t2r k4t3roq l1t2r l4t3roq m1b2r m1p2r m4p3roq
+ n1d2r n1f2r n1k2r n1s2t2r n1t2r n4d3roq n4k3roq n4t3roq o'2a o'2e o'2i o'2o o'2o' o'2o` o'2oʻ o'2o‘ o'2u o'2ö
+ o1a o1e o1i o1o o1o' o1o` o1oʻ o1o‘ o1u o1ö o`1o` o`2a o`2e o`2i o`2o o`2u oʻ1oʻ oʻ2a oʻ2e oʻ2i oʻ2o oʻ2u oʼ2a
+ oʼ2e oʼ2i oʼ2o oʼ2o' oʼ2o` oʼ2oʻ oʼ2o‘ oʼ2u oʼ2ö o‘1o‘ o‘2a o‘2e o‘2i o‘2o o‘2u o’2a o’2e o’2i o’2o o’2o'
+ o’2o` o’2oʻ o’2o‘ o’2u o’2ö s1k2r s1p2r s1t2r s2h s4t3roq sh4t3roq u1a u1e u1i u1o u1o' u1o` u1oʻ u1o‘ u1u u1ö
+ ö1a ö1e ö1i ö1o ö1u ö1ö ş4t3roq ʼ1a ʼ1e ʼ1i ʼ1o ʼ1o' ʼ1o` ʼ1oʻ ʼ1o‘ ʼ1u ʼ1ö ’1a ’1e ’1i ’1o ’1o' ’1o` ’1oʻ
+ ’1o‘ ’1u ’1ö}
 % END OF PATTERNS
 \ifuzbek@ng
 % NG (written by patterns.py)

@@ -9,7 +9,6 @@ import sys
 import tempfile
 import threading
 from pathlib import Path
-from urllib.parse import unquote, urlparse
 
 import gi
 for _name, _version in (("Gdk", "3.0"), ("Gtk", "3.0"), ("GtkSource", "4"), ("EvinceDocument", "3.0"),
@@ -18,14 +17,16 @@ for _name, _version in (("Gdk", "3.0"), ("Gtk", "3.0"), ("GtkSource", "4"), ("Ev
 from gi.repository import EvinceDocument, EvinceView, Gdk, GdkPixbuf, Gio, GLib, Gtk, GtkSource, Pango  # noqa: E402
 
 import engine  # noqa: E402
+import runner  # noqa: E402
 import templates  # noqa: E402
+import update  # noqa: E402
 
 NAME = "Umbra"
 APP = "io.github.hontonoshin.Umbra"
 HOME = Path.home()
-SETTINGS = HOME / ".config/umbra.json"
-BACKUPS = HOME / ".local/share/umbra/backups"
-CACHE = HOME / ".cache/umbra"
+SETTINGS = Path(GLib.get_user_config_dir()) / "umbra.json"
+BACKUPS = Path(GLib.get_user_data_dir()) / "umbra/backups"
+CACHE = Path(GLib.get_user_cache_dir()) / "umbra"
 TEXT = (".tex", ".bib", ".sty", ".cls", ".bst", ".txt", ".md", ".csv", ".dat", ".tikz", ".pgf", ".def", ".cfg", ".log")
 VIEW = (".pdf", ".png", ".jpg", ".jpeg", ".svg", ".eps", ".ps", ".gif", ".webp", ".tif", ".tiff", ".odt", ".docx",
         ".xlsx", ".ods", ".html")     # opened in their usual program
@@ -119,9 +120,13 @@ def picture(path, width=-1, height=-1):
 
 class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title=NAME, default_width=1500, default_height=900)
+        screen = Gdk.Display.get_default().get_monitor(0).get_workarea()
+        super().__init__(application=app, title=NAME, default_width=min(1500, screen.width - 40),
+                         default_height=min(900, screen.height - 60))
+        if screen.width < 1440 or screen.height < 850:
+            self.maximize()
         try:
-            self.settings = json.loads(SETTINGS.read_text())
+            self.settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
             assert isinstance(self.settings, dict)
         except (OSError, ValueError, AssertionError):
             self.settings = {}
@@ -192,6 +197,9 @@ class Window(Gtk.ApplicationWindow):
                  button("zoom-in-symbolic", "Larger pages (Ctrl+plus)", "bigger"),
                  button("zoom-out-symbolic", "Smaller pages (Ctrl+minus)", "smaller"),
                  button("go-next-symbolic", "Show this line in the PDF (Ctrl+J)", "show"))
+        self.update_button = Gtk.Button(label="Update", tooltip_text=f"Umbra {update.VERSION}: look for a newer version on GitHub")
+        self.update_button.connect("clicked", lambda _b: self.check_update())
+        self.header.pack_end(self.update_button)
         for b in left:
             self.header.pack_start(b)
         for b in right:
@@ -407,6 +415,64 @@ class Window(Gtk.ApplicationWindow):
         self.open_path(path)
         if self.folder == path:
             self.compile()
+
+    # ---- update ----
+
+    def in_background(self, work, done):
+        """Run work() in a thread, then done(result, error) in the window."""
+        def finish(result, error):
+            if not self.closing:
+                self.update_button.set_sensitive(True)
+                done(result, error)
+
+        def run():
+            try:
+                result, error = work(), None
+            except Exception as e:
+                result, error = None, e
+            GLib.idle_add(finish, result, error)
+        self.update_button.set_sensitive(False)
+        threading.Thread(target=run, daemon=True).start()
+
+    def check_update(self):
+        self.say("Looking for a newer version …")
+        self.in_background(update.check, self.offer_update)
+
+    def offer_update(self, release, error):
+        if error:
+            none_yet = getattr(error, "code", None) == 404
+            self.say("There is no release yet" if none_yet else f"Could not reach GitHub: {error}", "warning")
+            return
+        if not release:
+            self.say(f"Umbra {update.VERSION} is the newest version", "good")
+            return
+        self.say("")
+        way = update.way(release)
+        if self.ask(f"Umbra {release.version} is available", f"This is version {update.VERSION}.", "Not now",
+                    "Open the page" if way == "page" else "Install") != 1:
+            return
+        if way == "page":
+            Gtk.show_uri_on_window(self, release.page, Gdk.CURRENT_TIME)
+        elif way == "git":
+            self.in_background(lambda: update.pull(release), self.pulled)
+        else:
+            self.in_background(lambda: update.download(release, CACHE, lambda n: GLib.idle_add(self.say, f"Downloading: {n} %")),
+                               self.downloaded)
+
+    def pulled(self, _result, error):
+        if error:
+            self.say(f"Not updated: {error}", "error")
+        else:
+            self.say("Updated. Close Umbra and open it again", "good")
+
+    def downloaded(self, setup, error):
+        if error:
+            self.say(f"Not updated: {error}", "error")
+        elif self.on_close():
+            self.say("Not updated: there is unsaved text", "warning")
+        else:
+            update.install(setup)
+            self.destroy()
 
     # ---- Uzbek letters ----
 
@@ -973,10 +1039,10 @@ class Window(Gtk.ApplicationWindow):
         """Bring the found line to the upper third of the view."""
         if view is not self.pages:
             return False
-        copy = unquote(urlparse(self.model.get_document().get_uri()).path)
+        copy = Gio.File.new_for_uri(self.model.get_document().get_uri()).get_path()
         try:
-            found = subprocess.run(["synctex", "view", "-i", f"{line}:0:{os.path.realpath(path)}", "-o", copy],
-                                   capture_output=True, text=True, errors="replace", timeout=3).stdout
+            found = subprocess.run([runner.find("synctex"), "view", "-i", f"{line}:0:{os.path.realpath(path)}", "-o", copy],
+                                   capture_output=True, text=True, errors="replace", timeout=3, **runner.QUIET).stdout
         except (OSError, subprocess.TimeoutExpired):
             return False
         place = re.search(r"^Page:(\d+)$.*?^v:([\d.]+)$", found, re.M | re.S)
@@ -992,7 +1058,7 @@ class Window(Gtk.ApplicationWindow):
         """Ctrl+click on a page: go to the line of the code."""
         if not self.shown_root:
             return
-        path = unquote(urlparse(link.filename).path) if link.filename.startswith("file:///") else link.filename
+        path = Gio.File.new_for_uri(link.filename).get_path() if link.filename.startswith("file:///") else link.filename
         self.jump(os.path.join(os.path.dirname(self.shown_root), path), max(link.line, 1))
 
     def on_link(self, _view, action):
@@ -1015,10 +1081,12 @@ class App(Gtk.Application):
     def do_startup(self):
         Gtk.Application.do_startup(self)
         EvinceDocument.init()
+        if runner.WINDOWS:
+            Gtk.Window.set_default_icon_from_file(str(Path(__file__).resolve().parent / "umbra.svg"))
         GtkSource.StyleSchemeManager.get_default().append_search_path(str(Path(__file__).resolve().parent))
         Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme", True)
         style = Gtk.CssProvider()
-        style.load_from_data(CSS)
+        style.load_from_data(CSS.replace(b"monospace", b"Consolas, monospace") if runner.WINDOWS else CSS)
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
     def show(self):

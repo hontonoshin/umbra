@@ -1,0 +1,68 @@
+name: Windows
+on:
+  push:
+    branches: [main, windows]
+    tags: ['v*']
+permissions:
+  contents: read
+env:
+  TINYTEX: https://github.com/rstudio/tinytex-releases/releases/download/v2026.12.04/TinyTeX-1-windows-v2026.12.04.exe
+
+jobs:
+  engine:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: TinyTeX
+        shell: bash
+        run: |
+          curl -sSLo tinytex.exe "$TINYTEX" && ./tinytex.exe -y -o"$(cygpath -w /c/tex)" > /dev/null
+          bin=$(cygpath -w "$(dirname "$(find /c/tex -name pdflatex.exe | head -1)")"); echo "$bin" >> "$GITHUB_PATH"
+      - name: Packages
+        shell: pwsh
+        run: |
+          tlmgr update --self
+          tlmgr install beamer pgf pgfplots booktabs fira newtx carlisle oberdiek fontaxes xstring xpatch microtype natbib cleveref revtex textcase tex-gyre tex-gyre-math caption enumitem needspace newunicodechar xurl extsizes unicode-math lualatex-math selnolig fancyhdr babel-english lm lm-math translator etoolbox iftex
+          kpsewhich beamer.cls
+      - run: python -X utf8 test_engine.py
+      - name: Templates
+        run: python -X utf8 windows/try_templates.py
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-evince mingw-w64-ucrt-x86_64-gtk3
+            mingw-w64-ucrt-x86_64-gtksourceview4 mingw-w64-ucrt-x86_64-python-gobject mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-librsvg mingw-w64-ucrt-x86_64-adwaita-icon-theme
+      - name: Collect
+        shell: msys2 {0}
+        run: windows/build.sh
+      - name: Installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DVersion=$((Get-Content VERSION).Trim())" windows\umbra.iss
+          Get-ChildItem dist\*.exe | ForEach-Object { "$($_.Name) $([math]::Round($_.Length / 1MB)) MB" }
+      - name: TinyTeX
+        shell: bash
+        run: |
+          curl -sSLo tinytex.exe "$TINYTEX" && ./tinytex.exe -y -o"$(cygpath -w /c/tex)" > /dev/null
+          bin=$(cygpath -w "$(dirname "$(find /c/tex -name pdflatex.exe | head -1)")"); echo "$bin" >> "$GITHUB_PATH"
+          "$bin/tlmgr.bat" update --self
+          "$bin/tlmgr.bat" install newtx carlisle oberdiek fontaxes xstring xpatch microtype natbib cleveref booktabs
+      - name: Try it
+        shell: pwsh
+        run: windows\try.ps1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: umbra-windows
+          path: |
+            dist/*-setup.exe
+            pictures

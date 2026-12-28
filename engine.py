@@ -5,18 +5,21 @@ import itertools
 import os
 import re
 import shutil
-import signal
 import stat
-import subprocess
 import tempfile
 import threading
 import time
 from collections import namedtuple
 from pathlib import Path
 
-MEMORY = "2G"   # hard limit for one LaTeX or bibliography run, no swap
+import runner
+
 RUNS = 4        # most LaTeX runs in one compile
 ENGINES = {"pdflatex", "xelatex", "lualatex"}
+
+READ = os.O_RDONLY
+for _flag in ("O_NONBLOCK", "O_CLOEXEC", "O_BINARY"):      # where the system has them
+    READ |= getattr(os, _flag, 0)
 
 # level: "error" or "warning"; path and line may be None
 Note = namedtuple("Note", "level text path line")
@@ -52,7 +55,7 @@ def load(path, limit=5_000_000):
     Raises ValueError if it is not a UTF-8 text."""
     real = os.path.realpath(path)
     # O_NONBLOCK: a pipe with this name must not stop the program
-    with os.fdopen(os.open(real, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC), "rb") as f:
+    with os.fdopen(os.open(real, READ), "rb") as f:
         s = os.fstat(f.fileno())
         if not stat.S_ISREG(s.st_mode):
             raise ValueError("this is not a normal file")
@@ -74,6 +77,8 @@ def read_text(path):
 
 
 def sync_folder(folder):
+    if runner.WINDOWS:      # folders cannot be opened there
+        return
     fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
@@ -97,9 +102,10 @@ def write_text(path, text, expected=ANY):
         with os.fdopen(fd, "wb") as f:
             f.write(text.encode("utf-8"))
             f.flush()
-            os.fchmod(f.fileno(), mode)
+            if not runner.WINDOWS:
+                os.fchmod(f.fileno(), mode)
             os.fsync(f.fileno())
-            stamp = stamp_of(real, os.fstat(f.fileno()))
+        stamp = stamp_of(real, os.stat(tmp))
         if expected is not ANY and signature(path) != expected:
             raise Changed("the file was changed by another program at this moment; save again")
         os.replace(tmp, real)
@@ -311,7 +317,7 @@ def read_bib_log(text):
 def slurp(path, limit=20_000_000):
     """Text of a helper file, "" if there is no such normal file."""
     try:
-        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC), "rb") as f:
+        with os.fdopen(os.open(path, READ), "rb") as f:
             return f.read(limit).decode("utf-8", "replace") if stat.S_ISREG(os.fstat(f.fileno()).st_mode) else ""
     except OSError:
         return ""
@@ -325,7 +331,7 @@ def style_folders(folder):
         for here in level[:200]:
             try:
                 with os.scandir(os.path.join(folder, here)) as entries:
-                    below += [os.path.join(here, e.name) for e in itertools.islice(entries, 5000)
+                    below += [f"{here}/{e.name}" for e in itertools.islice(entries, 5000)
                               if not e.name.startswith(".") and e.is_dir(follow_symlinks=False)]
             except OSError:
                 pass
@@ -344,7 +350,7 @@ def style_folders(folder):
 def search_paths(folder):
     """The paper's own folder first, then its style folders, then what was set before, then TeX Live (the empty end)."""
     ours = style_folders(folder)
-    return {name: ":".join([".", *ours, os.environ.get(name, "")]) for name in ("TEXINPUTS", "BSTINPUTS")} if ours else {}
+    return {name: os.pathsep.join([".", *ours, os.environ.get(name, "")]) for name in ("TEXINPUTS", "BSTINPUTS")} if ours else {}
 
 
 def bad_output(base):
@@ -364,7 +370,7 @@ class Compiler:
 
     def __init__(self):
         self.lock = threading.Lock()
-        self.process = self.scope = None
+        self.process = None
         self.stopped = False
         self.paths = {}         # where LaTeX looks for style files
         self.words = ""         # last line a program wrote to stderr
@@ -377,27 +383,15 @@ class Compiler:
     def stop(self):
         with self.lock:
             self.stopped = True
-            if self.process and self.process.poll() is None:
-                try:
-                    os.killpg(self.process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                # also helpers that left the process group
-                subprocess.Popen(["systemctl", "--user", "kill", "--signal=KILL", self.scope], start_new_session=True,
-                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if self.process:
+                self.process.kill()
 
     def run(self, command, folder):
-        scope = f"umbra-{os.getpid()}-{time.monotonic_ns()}.scope"
-        command = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={scope}", "-p", f"MemoryMax={MEMORY}",
-                   "-p", "MemorySwapMax=0", "nice", "-n", "10", "ionice", "-c", "3", *command]
         with tempfile.TemporaryFile() as errors:
             with self.lock:
                 if self.stopped:
                     return None
-                self.scope = scope
-                self.process = subprocess.Popen(
-                    command, cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=errors,
-                    env={**os.environ, **self.paths, "max_print_line": "2000"}, start_new_session=True)
+                self.process = runner.Run(command, folder, {**self.paths, "max_print_line": "2000"}, errors)
             code = self.process.wait()
             errors.seek(max(0, errors.seek(0, os.SEEK_END) - 2000))
             self.words = (errors.read().decode("utf-8", "replace").strip().splitlines() or [""])[-1][:300]
@@ -475,7 +469,7 @@ class Compiler:
                 return done(False, [])
             if code in (-9, 137):
                 return done(False, [Note("error", f"{engine} was killed, most likely because it needed more than "
-                                         f"{MEMORY} of memory", None, None)])
+                                         "2 GB of memory", None, None)])
             if signature(base + ".log") == log_before:
                 return done(False, [Note("error", f"{engine} did not run (exit code {code}): "
                                          + (self.words or "is the folder writable?"), None, None)])

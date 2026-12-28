@@ -2,22 +2,38 @@
 
 # Umbra
 
-Umbra is a small LaTeX editor for Linux. It shows the source and the PDF side by side and works without an internet
-connection. The name refers to the full shadow in an eclipse.
+Umbra is a small LaTeX editor for Linux and Windows. It shows the source and the PDF side by side and works without an
+internet connection. The name refers to the full shadow in an eclipse.
 
 ![Umbra with an article](screenshot.png)
 
 ## Installation
 
-Umbra needs Python 3, GTK 3, GtkSourceView 4, the Evince viewer library and TeX Live. It also relies on systemd, which limits
-the memory of each LaTeX run. It has been tested on Fedora 42.
+Umbra does not contain LaTeX. Install [TeX Live](https://tug.org/texlive/) or, on Windows, [MiKTeX](https://miktex.org) first.
+
+### Windows
+
+Download the installer from [Releases](https://github.com/hontonoshin/umbra/releases) and run it. It does not need
+administrator rights. Windows may warn about an unknown publisher, because the installer is not signed.
+
+### Linux
+
+Umbra needs Python 3, GTK 3, GtkSourceView 4 and the Evince viewer library. With systemd, the memory of each LaTeX run is
+limited to 2 GB. It has been tested on Fedora 42.
 
 ```sh
+git clone https://github.com/hontonoshin/umbra
+cd umbra
 ./install.sh            # add Umbra to the application menu
 ./umbra.py paper.tex    # or start it directly
 ```
 
 `./install.sh --remove` takes it out of the menu again.
+
+### Updates
+
+The Update button in the top bar looks for a newer release on GitHub and offers to install it. Umbra connects to the
+internet only when this button is used.
 
 ## Writing
 
@@ -57,14 +73,15 @@ keyboard, with Shift for capitals. Hyphenation comes from [uzbek-latex](https://
 ## Files and safety
 
 The PDF is written next to the main file. Before a file is changed for the first time in a session, a copy is stored in
-`~/.local/share/umbra/backups`. Umbra does not delete these copies.
+`~/.local/share/umbra/backups`, or in `%LOCALAPPDATA%\umbra\backups` on Windows. Umbra does not delete these copies.
 
 LaTeX runs with the permissions of the user, so papers from unknown sources should be treated with the usual care. Only UTF-8
 files can be opened. Indexes and glossaries are not supported yet.
 
 ## Development
 
-`engine.py` compiles papers and reads the logs, `umbra.py` contains the window, and `templates.py` lists the templates. Run
+`engine.py` compiles papers and reads the logs, `umbra.py` contains the window, `runner.py` starts LaTeX, and
+`templates.py` lists the templates. The Windows installer is built by GitHub Actions from the files in `windows/`. Run
 `python3 test_engine.py` after a change to the engine and `./make_previews.py` after a change to a template.
 
 MIT licence.
