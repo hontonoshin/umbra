@@ -1,0 +1,35 @@
+name: Mac
+on:
+  push:
+    branches: [mac-build]
+permissions:
+  contents: read
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Libraries
+        run: brew install -q evince gtk+3 gtksourceview4 pygobject3 py3cairo librsvg adwaita-icon-theme 2>&1 | tail -15
+      - name: TinyTeX
+        run: |
+          curl -sSL https://github.com/rstudio/tinytex-releases/releases/download/v2026.12.04/TinyTeX-1-darwin-v2026.12.04.tar.xz | tar xJ -C "$HOME"
+          bin=$(dirname "$(find "$HOME" -maxdepth 6 -name pdflatex -path '*bin*' 2>/dev/null | head -1)"); echo "$bin" >> "$GITHUB_PATH"; export PATH="$bin:$PATH"
+          tlmgr update --self; tlmgr install newtx carlisle oberdiek fontaxes xstring xpatch microtype natbib cleveref booktabs | tail -3
+      - name: Engine
+        run: $(brew --prefix)/bin/python3 test_engine.py
+      - name: Libraries in detail
+        run: |
+          p=$(brew --prefix); ls $p/lib/girepository-1.0 | grep -i ev; ls $p/lib/evince/4/backends
+          strings $p/lib/libevdocument3.dylib | grep -i backend; otool -L $p/lib/libevview3.dylib | head -40
+      - name: Try it
+        run: mac/try.sh $(brew --prefix)/bin/python3 umbra.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: umbra-mac
+          path: pictures

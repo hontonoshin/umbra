@@ -10,6 +10,9 @@ WINDOWS = sys.platform == "win32"
 MEMORY = 2 * 1024 ** 3      # bytes for one run
 QUIET = {"creationflags": subprocess.CREATE_NO_WINDOW} if WINDOWS else {}
 
+if sys.platform == "darwin":      # programs started from the Finder do not know where LaTeX is
+    os.environ["PATH"] = os.pathsep.join([os.environ.get("PATH", ""), "/Library/TeX/texbin", "/opt/homebrew/bin", "/usr/local/bin"])
+
 if WINDOWS:
     os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"      # never start a program from the paper's folder
     import ctypes
@@ -58,7 +61,7 @@ class Run:
             command = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={self.scope}",
                        "-p", f"MemoryMax={MEMORY}", "-p", "MemorySwapMax=0", "nice", "-n", "10", "ionice", "-c", "3", *command]
         else:
-            command = ["nice", "-n", "10", *command]
+            command = ["nice", "-n", "10", find(command[0]), *command[1:]]
         self.process = subprocess.Popen(command, start_new_session=True, **options)
 
     def limit(self):
