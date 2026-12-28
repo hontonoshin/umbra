@@ -92,7 +92,7 @@ def write_text(path, text, expected=ANY):
         mode = os.stat(real).st_mode & 0o777
     except FileNotFoundError:
         mode = 0o644
-    fd, tmp = tempfile.mkstemp(prefix=".texdesk-", dir=os.path.dirname(real))
+    fd, tmp = tempfile.mkstemp(prefix=".umbra-", dir=os.path.dirname(real))
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(text.encode("utf-8"))
@@ -387,7 +387,7 @@ class Compiler:
                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def run(self, command, folder):
-        scope = f"texdesk-{os.getpid()}-{time.monotonic_ns()}.scope"
+        scope = f"umbra-{os.getpid()}-{time.monotonic_ns()}.scope"
         command = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={scope}", "-p", f"MemoryMax={MEMORY}",
                    "-p", "MemorySwapMax=0", "nice", "-n", "10", "ionice", "-c", "3", *command]
         with tempfile.TemporaryFile() as errors:

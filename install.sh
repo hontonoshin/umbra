@@ -2,10 +2,10 @@
 # Adds "Umbra" and its icon to the application menu.   ./install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
-menu=${XDG_DATA_HOME:-$HOME/.local/share}/applications/org.smallorbits.TexDesk.desktop
-mark=X-TexDesk-Installer=1
+menu=${XDG_DATA_HOME:-$HOME/.local/share}/applications/io.github.hontonoshin.Umbra.desktop
+mark=X-Umbra-Installer=1
 icons=${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor
-icon=$icons/scalable/apps/org.smallorbits.TexDesk.svg
+icon=$icons/scalable/apps/io.github.hontonoshin.Umbra.svg
 if [[ $here == *[\"\\\$\`%]* ]]; then echo "This folder's path has a character a launcher cannot use" >&2; exit 1; fi
 # A launcher is ours if it is a normal file with our mark; anything else at that place is left alone.
 if [[ -e $menu || -L $menu ]] && ! { [[ -f $menu && ! -L $menu ]] && grep -qxF "$mark" "$menu"; }; then
@@ -25,10 +25,10 @@ cat > "$t" <<END
 Type=Application
 Name=Umbra
 GenericName=LaTeX editor
-Keywords=tex;latex;texdesk;
+Keywords=tex;latex;
 Comment=LaTeX code and PDF side by side, offline
-Exec="$here/texdesk.py" %f
-Icon=org.smallorbits.TexDesk
+Exec="$here/umbra.py" %f
+Icon=io.github.hontonoshin.Umbra
 MimeType=text/x-tex;
 Categories=Office;
 $mark

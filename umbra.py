@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Umbra, an offline LaTeX editor. Usage: texdesk.py [folder or file.tex]"""
+"""Umbra, an offline LaTeX editor. Usage: umbra.py [folder or file.tex]"""
 import json
 import os
 import re
@@ -21,11 +21,11 @@ import engine  # noqa: E402
 import templates  # noqa: E402
 
 NAME = "Umbra"
-APP = "org.smallorbits.TexDesk"     # from the former name, TeX Desk
+APP = "io.github.hontonoshin.Umbra"
 HOME = Path.home()
-SETTINGS = HOME / ".config/tex-desk.json"
-BACKUPS = HOME / ".local/share/tex-desk/backups"
-CACHE = HOME / ".cache/tex-desk"
+SETTINGS = HOME / ".config/umbra.json"
+BACKUPS = HOME / ".local/share/umbra/backups"
+CACHE = HOME / ".cache/umbra"
 TEXT = (".tex", ".bib", ".sty", ".cls", ".bst", ".txt", ".md", ".csv", ".dat", ".tikz", ".pgf", ".def", ".cfg", ".log")
 VIEW = (".pdf", ".png", ".jpg", ".jpeg", ".svg", ".eps", ".ps", ".gif", ".webp", ".tif", ".tiff", ".odt", ".docx",
         ".xlsx", ".ods", ".html")     # opened in their usual program
@@ -66,7 +66,7 @@ class Doc:
         if language:
             self.buffer.set_language(language)
         schemes = GtkSource.StyleSchemeManager.get_default()
-        for name in ("texdesk-dark", "Adwaita-dark", "oblivion", "cobalt"):
+        for name in ("umbra-dark", "Adwaita-dark", "oblivion", "cobalt"):
             if schemes.get_scheme(name):
                 self.buffer.set_style_scheme(schemes.get_scheme(name))
                 break
@@ -136,7 +136,7 @@ class Window(Gtk.ApplicationWindow):
             CACHE.mkdir(parents=True, exist_ok=True, mode=0o700)
             self.shown = tempfile.TemporaryDirectory(dir=CACHE, prefix="pdf-")
         except OSError:
-            self.shown = tempfile.TemporaryDirectory(prefix="tex-desk-")
+            self.shown = tempfile.TemporaryDirectory(prefix="umbra-")
         self.shown_number, self.shown_root = 0, None
         self.build()
         self.connect("delete-event", self.on_close)

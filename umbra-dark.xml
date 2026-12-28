@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<style-scheme id="texdesk-dark" name="TeX Desk dark" version="1.0">
+<style-scheme id="umbra-dark" name="Umbra dark" version="1.0">
   <style name="text" foreground="#c9ced8" background="#0f1218"/>
   <style name="selection" foreground="#ffffff" background="#2c4a72"/>
   <style name="cursor" foreground="#f0c674"/>

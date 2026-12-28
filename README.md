@@ -14,10 +14,10 @@ the memory of each LaTeX run. It has been tested on Fedora 42.
 
 ```sh
 ./install.sh            # add Umbra to the application menu
-./texdesk.py paper.tex  # or start it directly
+./umbra.py paper.tex    # or start it directly
 ```
 
-`./install.sh --remove` takes it out of the menu again. The program file keeps the earlier name of the project, TeX Desk.
+`./install.sh --remove` takes it out of the menu again.
 
 ## Writing
 
@@ -57,14 +57,14 @@ keyboard, with Shift for capitals. Hyphenation comes from [uzbek-latex](https://
 ## Files and safety
 
 The PDF is written next to the main file. Before a file is changed for the first time in a session, a copy is stored in
-`~/.local/share/tex-desk/backups`. Umbra does not delete these copies.
+`~/.local/share/umbra/backups`. Umbra does not delete these copies.
 
 LaTeX runs with the permissions of the user, so papers from unknown sources should be treated with the usual care. Only UTF-8
 files can be opened. Indexes and glossaries are not supported yet.
 
 ## Development
 
-`engine.py` compiles papers and reads the logs, `texdesk.py` contains the window, and `templates.py` lists the templates. Run
+`engine.py` compiles papers and reads the logs, `umbra.py` contains the window, and `templates.py` lists the templates. Run
 `python3 test_engine.py` after a change to the engine and `./make_previews.py` after a change to a template.
 
 MIT licence.
