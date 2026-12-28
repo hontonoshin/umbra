@@ -1,0 +1,66 @@
+% Physical Review journals (REVTeX 4.2). Another journal: replace prb by pra, prc, prd, pre, prl, prapplied, ...
+% One column for the referees: replace twocolumn by preprint.
+\documentclass[aps,prb,twocolumn,superscriptaddress,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+
+\begin{document}
+
+\title{Title of the article}
+
+\author{First Author}
+\email{first.author@university.example}
+\affiliation{First Institute, City, Country}
+\author{Second Author}
+\affiliation{Second Institute, City, Country}
+
+\date{\today}
+
+\begin{abstract}
+State the problem, the method, the main result with its value, and the conclusion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+What is known \cite{first}, what is missing \cite{second}, and what this article adds.
+
+\section{Methods}
+Everything that another person needs to repeat the work. An equation with a number:
+\begin{equation}\label{eq:main}
+  E = mc^2 .
+\end{equation}
+
+\section{Results}
+Say what Table~\ref{tab:main} shows; do not only point at it.
+
+\begin{table}[htbp]
+  \caption{What the numbers are, and in which conditions.}\label{tab:main}
+  \begin{ruledtabular}
+  \begin{tabular}{lcc}
+    Case & Quantity (unit) & Difference (\%) \\
+    \colrule
+    First  & 0.00 & 0.0 \\
+    Second & 0.00 & 0.0 \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
+
+% \begin{figure}[htbp]
+%   \includegraphics[width=\columnwidth]{figure.pdf}
+%   \caption{What is seen.}\label{fig:main}
+% \end{figure}
+
+\section{Discussion}
+What the results mean, how they compare with earlier work, and where they stop being valid.
+
+\section{Conclusions}
+The answer to the question of the introduction, in a few sentences.
+
+\begin{acknowledgments}
+People, grants, computing time.
+\end{acknowledgments}
+
+\bibliography{refs}
+\end{document}

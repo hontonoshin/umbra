@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Umbra: an eclipse cut by LaTeX's backslash; code in the shadow, the finished page in the light -->
+  <defs>
+    <radialGradient id="glow" cx="64" cy="64" r="64" gradientUnits="userSpaceOnUse">
+      <stop offset=".88" stop-color="#f0a860" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#e08a50" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="corona" x1="22" y1="106" x2="106" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9803f"/>
+      <stop offset="1" stop-color="#ffe9c4"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="64" cy="64" r="46"/></clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="64" fill="url(#glow)"/>
+  <circle cx="64" cy="64" r="58" fill="url(#corona)"/>
+  <circle cx="64" cy="64" r="51.500" fill="#0d1018"/>
+  <g clip-path="url(#disc)">
+    <path d="M42 0H128V128H86Z" fill="#f6efe2"/>
+    <g stroke-width="6.500" stroke-linecap="round">
+      <path d="M31 42H43" stroke="#7fb4f5"/>
+      <path d="M31 57H48" stroke="#b9a3f0"/>
+      <path d="M38 72H53" stroke="#e8c37e"/>
+      <path d="M38 87H50" stroke="#7fb4f5"/>
+      <path d="M71 42H95M76 57H99M81 72H98M87 87H92" stroke="#a79f90"/>
+    </g>
+  </g>
+  <path d="M46 12L82 116" stroke="#f0a050" stroke-width="10"/>
+</svg>

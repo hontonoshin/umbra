@@ -1,0 +1,32 @@
+% !TEX program = lualatex
+\documentclass[14pt,a4paper]{extarticle}
+\input{style}
+% Titul varag`i
+\newcommand*{\universitet}{Universitet nomi}
+\newcommand*{\fakultet}{Fakultet nomi}
+\newcommand*{\fan}{Fan nomi}
+\newcommand*{\mavzu}{Kurs ishining mavzusi}
+\newcommand*{\talaba}{Familiya Ism}
+\newcommand*{\guruh}{1-kurs, guruh}
+\newcommand*{\oqituvchi}{Familiya Ism}
+\hypersetup{pdftitle={\mavzu},pdfauthor={\talaba}}
+\begin{document}
+\begin{titlepage}\centering\parfillskip=0pt\parindent=0pt
+{\bfseries\universitet\par}\fakultet\par
+\vspace*{4.5cm}
+“\fan” fani\par\vspace{1.2cm}
+{\fontsize{16pt}{24pt}\selectfont\bfseries KURS ISHI\par}\vspace{1.2cm}
+Mavzu\par\vspace{.2cm}
+{\fontsize{16pt}{24pt}\selectfont\bfseries\hyphenpenalty=10000 \mavzu\par}
+\vspace{3.5cm}
+\hspace*{7.5cm}\begin{minipage}{9cm}\raggedright\parfillskip=0pt plus 1fil
+Bajardi: \talaba\par \guruh{} talabasi\par Fan o`qituvchisi: \oqituvchi\end{minipage}\par
+\vfill \number\year\par
+\end{titlepage}
+\setcounter{page}{2}
+\tableofcontents
+\input{matn}
+\qism{FOYDALANILGAN ADABIYOTLAR RO`YXATI}
+\input{manbalar}
+\input{ilovalar}
+\end{document}

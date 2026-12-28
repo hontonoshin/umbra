@@ -1,0 +1,52 @@
+\ProvidesPackage{beamerthemeEclipse}
+% Eclipse: dark, for a dim room
+\definecolor{night}{HTML}{0D1018}\definecolor{panel}{HTML}{1A2030}\definecolor{paper}{HTML}{E9E4DA}
+\definecolor{accent}{HTML}{F0A050}\definecolor{second}{HTML}{7FB4F5}\definecolor{quiet}{HTML}{8D95A5}
+\RequirePackage{booktabs,tikz,pgfplots}
+\usetikzlibrary{positioning}
+\pgfplotsset{compat=1.18}
+\RequirePackage{fontspec}
+\setsansfont{FiraSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic,
+  BoldItalicFont=*-SemiBoldItalic]        % has Latin and Cyrillic letters, Uzbek ones too
+\setmonofont{FiraMono}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, Scale=.92]
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\large\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{enumerate item}{\insertenumlabel}
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamertemplate{section in toc}{\textcolor{accent}{\inserttocsectionnumber}\hspace{.9em}\inserttocsection\par\medskip}
+\setbeamersize{text margin left=1cm, text margin right=1cm}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=second}
+\setbeamercolor{bibliography entry author}{fg=normal text.fg}
+\setbeamercolor{bibliography entry title}{fg=normal text.fg}
+\setbeamercolor{bibliography entry location}{fg=normal text.fg}
+\setbeamercolor{bibliography entry note}{fg=normal text.fg}
+\setlength{\leftmargini}{1.1em}
+\addtobeamertemplate{itemize body begin}{\setlength{\itemsep}{.35em}}{}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\addtobeamertemplate{block begin}{\medskip}{}
+\setbeamercolor{background canvas}{bg=night}
+\setbeamercolor{normal text}{fg=paper,bg=night}
+\setbeamercolor{frametitle}{fg=paper}
+\setbeamercolor{block title}{fg=accent,bg=panel}
+\setbeamercolor{block body}{fg=paper,bg=panel}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{frametitle}{\vspace{.55cm}\insertframetitle\par}
+\setbeamertemplate{footline}{\hfill\textcolor{quiet}{\footnotesize\insertframenumber}\hspace*{1cm}\vspace{.45cm}}
+\newcommand{\eclipse}[3]{% centre, radius
+  \foreach \i in {1,...,14} \fill[accent, opacity=.028] (#1,#2) circle (#3+.075*\i);
+  \fill[accent!55!white] (#1,#2) circle (#3+.045);
+  \fill[night!70!black] (#1,#2) circle (#3);}
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay, shift={(current page.south west)}]
+    \eclipse{12.6}{5}{2.1}
+    \node[anchor=west, text width=9.2cm, align=left] at (1,5) {%
+      {\usebeamerfont{title}\inserttitle\par}\medskip{\usebeamerfont{subtitle}\textcolor{accent}{\insertsubtitle}\par}};
+    \node[anchor=south west, text width=11cm, align=left] at (1,.8) {%
+      \insertauthor\\[2pt]\textcolor{quiet}{\small\insertinstitute\quad\insertdate}};
+  \end{tikzpicture}}

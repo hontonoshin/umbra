@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,amsmath,graphicx,booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\title{Title of the article}
+\author{First Author\textsuperscript{1} \and Second Author\textsuperscript{2}}
+\date{\small \textsuperscript{1}First Institute, City, Country\\ \textsuperscript{2}Second Institute, City, Country\\[1ex] \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent State the problem, the method, the main result with its value, and the conclusion.
+\end{abstract}
+
+\section{Introduction}
+What is known \cite{first}, what is missing \cite{second}, and what this article adds.
+
+\section{Methods}
+Everything that another person needs to repeat the work. An equation with a number:
+\begin{equation}\label{eq:main}
+  E = mc^2 .
+\end{equation}
+
+\section{Results}
+Say what \cref{tab:main} shows; do not only point at it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{What the numbers are, and in which conditions.}\label{tab:main}
+  \begin{tabular}{lcc}
+    \toprule
+    Case & Quantity (unit) & Difference (\%) \\
+    \midrule
+    First  & 0.00 & 0.0 \\
+    Second & 0.00 & 0.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% A figure:
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=.7\linewidth]{figure.pdf}
+%   \caption{What is seen.}\label{fig:main}
+% \end{figure}
+
+\section{Discussion}
+What the results mean, how they compare with earlier work, and where they stop being valid.
+
+\section{Conclusions}
+The answer to the question of the introduction, in a few sentences.
+
+\section*{Acknowledgements}
+People, grants, computing time.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

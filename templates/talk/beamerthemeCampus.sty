@@ -1,0 +1,51 @@
+\ProvidesPackage{beamerthemeCampus}
+% Campus: classic, blue bars, for a defence or a seminar
+\definecolor{ink}{HTML}{1B2230}\definecolor{panel}{HTML}{EDF1F8}
+\definecolor{accent}{HTML}{1F3F7A}\definecolor{second}{HTML}{A8322D}\definecolor{quiet}{HTML}{6B7385}
+\RequirePackage{booktabs,tikz,pgfplots}
+\usetikzlibrary{positioning}
+\pgfplotsset{compat=1.18}
+\RequirePackage{fontspec}
+\setsansfont{FiraSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic,
+  BoldItalicFont=*-SemiBoldItalic]        % has Latin and Cyrillic letters, Uzbek ones too
+\setmonofont{FiraMono}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold, Scale=.92]
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\large\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamertemplate{enumerate item}{\insertenumlabel}
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamertemplate{section in toc}{\textcolor{accent}{\inserttocsectionnumber}\hspace{.9em}\inserttocsection\par\medskip}
+\setbeamersize{text margin left=1cm, text margin right=1cm}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=second}
+\setbeamercolor{bibliography entry author}{fg=normal text.fg}
+\setbeamercolor{bibliography entry title}{fg=normal text.fg}
+\setbeamercolor{bibliography entry location}{fg=normal text.fg}
+\setbeamercolor{bibliography entry note}{fg=normal text.fg}
+\setlength{\leftmargini}{1.1em}
+\addtobeamertemplate{itemize body begin}{\setlength{\itemsep}{.35em}}{}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\addtobeamertemplate{block begin}{\medskip}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=accent}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=ink,bg=panel}
+\setbeamercolor{bar}{fg=white,bg=accent}
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.85cm,dp=.4cm,leftskip=1cm]{frametitle}%
+  \insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=.38cm,dp=.17cm,leftskip=1cm,rightskip=1cm]{bar}%
+  \footnotesize\insertshortauthor\hfill\insertshorttitle\hfill\insertframenumber\,/\,\inserttotalframenumber\end{beamercolorbox}}
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay, shift={(current page.south west)}]
+    \fill[accent] (0,3.6) rectangle (16,7.4);
+    \node[anchor=north, text=quiet] at (8,8.6) {\insertinstitute};
+    \node[text width=13.5cm, align=center, text=white] at (8,5.5) {%
+      {\usebeamerfont{title}\inserttitle\par}\medskip{\usebeamerfont{subtitle}\insertsubtitle\par}};
+    \node[anchor=north, text width=13cm, align=center] at (8,2.7) {\insertauthor\\[4pt]\textcolor{quiet}{\small\insertdate}};
+  \end{tikzpicture}}

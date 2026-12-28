@@ -1,0 +1,45 @@
+% The layout of the course work. The text is in matn.tex.
+% A4, Times New Roman 14 pt (Liberation Serif = same metrics, if Times is not installed), 1.5 spacing, margins 3/1.5/2/2 cm
+\usepackage[a4paper,left=3cm,right=1.5cm,top=2cm,bottom=2cm,footskip=1cm]{geometry}
+\usepackage{uzbek}      % new alphabet: \usepackage[new]{uzbek}
+\usepackage{amsmath,fontspec,unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage[protrusion=true,expansion=true,stretch=20,shrink=20]{microtype}
+\linespread{1.42}                       % = Word "1.5 lines" at 14 pt
+\setlength{\parindent}{1.25cm}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}\tolerance=1000
+\setlength{\parfillskip}{0pt plus 0.75\textwidth}   % no one-word last lines
+\clubpenalty=10000 \widowpenalty=10000
+\usepackage{graphicx,booktabs,array,caption,enumitem}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+% headings: bold 14 pt, centred, numbers typed in the text; \qism = part on a new page, \bolim = its section
+\newcommand*{\sarlavha}[1]{{\centering\bfseries\parfillskip=0pt\hyphenpenalty=10000 #1\par}}
+\newcommand*{\qism}[1]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}\sarlavha{#1}\nopagebreak}
+% \qismdavom = part that goes on on the same page (for a short paper)
+\newcommand*{\qismdavom}[1]{\par\Needspace*{6.6\baselineskip}\addvspace{1.2\baselineskip}\phantomsection\addcontentsline{toc}{section}{#1}\sarlavha{#1}\nopagebreak}
+\newcommand*{\bolim}[1]{\par\Needspace*{3.7\baselineskip}\addvspace{.7\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}\sarlavha{#1}\nopagebreak}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*{\tableofcontents}{\sarlavha{MUNDARIJA}\vspace{4pt}{\linespread{1.2}\selectfont\parfillskip=0pt\@starttoc{toc}}}
+\renewcommand*{\l@section}{\@dottedtocline{1}{0pt}{0pt}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{.8cm}{0pt}}
+\renewcommand*{\@pnumwidth}{1.2em}\renewcommand*{\@dotsep}{1}
+\makeatother
+% captions 12 pt italic, "1-rasm." / "1-jadval."
+\DeclareCaptionLabelFormat{uz}{#2-#1}
+\DeclareCaptionFont{kich}{\linespread{1}\fontsize{12pt}{13.8pt}\selectfont\itshape\parfillskip=0pt}
+\captionsetup{labelformat=uz,labelsep=period,font=kich,labelfont=kich,justification=centering,skip=6pt}
+\AtBeginDocument{\renewcommand*{\figurename}{rasm}\renewcommand*{\tablename}{jadval}}
+\newcommand*{\jadvalshrift}{\linespread{1}\fontsize{12pt}{14.5pt}\selectfont\parfillskip=0pt plus 1fil\renewcommand*{\arraystretch}{1.25}}
+\newcommand*{\manba}[1]{\par\vspace{4pt}{\linespread{1}\fontsize{11pt}{13pt}\selectfont\raggedright\parindent=0pt\parfillskip=0pt plus 1fil #1\par}}
+\renewcommand*{\topfraction}{.9}\renewcommand*{\bottomfraction}{.9}\renewcommand*{\textfraction}{.07}\renewcommand*{\floatpagefraction}{.85}
+\setlength{\tabcolsep}{4pt}
+\setlength{\intextsep}{10pt plus 4pt}\setlength{\textfloatsep}{12pt plus 4pt}
+\setlist[itemize]{nosep,label=–,leftmargin=1.75cm,labelsep=.25cm}
+\newcounter{manba}\newenvironment{manbalar}{\linespread{1}\fontsize{13pt}{15pt}\selectfont\parfillskip=0pt plus 1fil\sloppy\begin{list}{[\arabic{manba}]}{\usecounter{manba}\leftmargin=1.25cm\itemindent=0pt\itemsep=2pt\parsep=0pt\topsep=4pt\labelwidth=1cm\labelsep=.25cm\renewcommand*{\makelabel}[1]{##1\hfill}}\raggedright}{\end{list}}
+\usepackage{fancyhdr}\fancyhf{}\renewcommand*{\headrulewidth}{0pt}\cfoot{\fontsize{12pt}{14pt}\selectfont\thepage}\pagestyle{fancy}
+\usepackage{newunicodechar}\newunicodechar{‑}{\nobreakdash-}   % non-breaking hyphen: 2024‑yil, 2‑rasm
+\usepackage{needspace}
+\usepackage{xurl}\usepackage[hidelinks,unicode]{hyperref}\urlstyle{same}

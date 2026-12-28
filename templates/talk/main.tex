@@ -1,0 +1,150 @@
+% !TEX program = xelatex
+\documentclass[aspectratio=169,12pt]{beamer}
+\usetheme{Eclipse}      % the design: Eclipse, Daylight or Campus
+
+\title{Title of the talk}
+\subtitle{One line that says what it is about}
+\author{Your Name}
+\institute{Your University}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item The problem, in words your audience uses
+    \item Who needs the answer, and what for
+    \item What goes wrong without it
+  \end{itemize}
+  \begin{block}{Research question}
+    One sentence that the whole talk answers.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Previous work}
+  \begin{itemize}
+    \item The main earlier result \cite{first}
+    \item A second approach, and where it stops \cite{second}
+    \item \alert{The gap} that this work fills
+  \end{itemize}
+\end{frame}
+
+\section{Method}
+
+\begin{frame}{Approach}
+  \centering
+  \begin{tikzpicture}[stage/.style={draw=accent, line width=1pt, rounded corners=4pt, minimum width=3.3cm,
+      minimum height=1.5cm, align=center}, >=stealth]
+    \node[stage] (a) {\textbf{Model}\\\small what is studied};
+    \node[stage, right=1.1cm of a] (b) {\textbf{Calculation}\\\small how, with what};
+    \node[stage, right=1.1cm of b] (c) {\textbf{Check}\\\small against what};
+    \draw[->, accent, line width=1pt] (a) -- (b);
+    \draw[->, accent, line width=1pt] (b) -- (c);
+  \end{tikzpicture}
+
+  \bigskip
+  Say here which choice matters most, and why it was made.
+\end{frame}
+
+\begin{frame}{Governing equation}
+  \begin{equation*}
+    \mathrm{i}\hbar\,\frac{\partial}{\partial t}\,\Psi(\mathbf{r},t)
+      = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{r},t)\right]\Psi(\mathbf{r},t)
+  \end{equation*}
+  \begin{itemize}
+    \item $\Psi$: name every symbol that you will use again
+    \item $V$: say what it is in your problem
+  \end{itemize}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}{Main result}
+  \centering
+  % your own picture:  \includegraphics[height=.68\textheight]{figure.pdf}
+  \begin{tikzpicture}
+    \begin{axis}[width=.82\textwidth, height=.66\textheight, axis lines=left, xlabel={$x$ (unit)}, ylabel={$y$ (unit)},
+        xmin=0, xmax=10.5, ymin=0, ymax=1.15, legend style={draw=none, fill=none, at={(.98,.95)}, anchor=north east}]
+      \addplot[accent, line width=1.6pt, domain=0:10, samples=80] {exp(-x/4)};
+      \addplot[second, line width=1.6pt, dashed, domain=0:10, samples=80] {exp(-x/2)};
+      \legend{example A, example B}
+    \end{axis}
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Numerical results}
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{lcc}
+    \toprule
+    Case & Quantity (unit) & Difference (\%) \\
+    \midrule
+    First  & 0.00 & 0.0 \\
+    Second & 0.00 & 0.0 \\
+    Third  & 0.00 & 0.0 \\
+    \bottomrule
+  \end{tabular}
+
+  \bigskip
+  Point at the one number that people should remember.
+\end{frame}
+
+\begin{frame}{Comparison with previous work}
+  \begin{columns}[T]
+    \begin{column}{.47\textwidth}
+      \begin{block}{This work}
+        \begin{itemize}
+          \item What is better
+          \item What it costs
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \begin{block}{Before}
+        \begin{itemize}
+          \item What was good already
+          \item What was missing
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Conclusions}
+
+\begin{frame}{Discussion and limitations}
+  \begin{itemize}
+    \item What follows from the results
+    \item Where they no longer hold
+    \item What would change the answer
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions}
+  \begin{enumerate}
+    \item The answer to the question of slide 3
+    \item The result that supports it
+    \item What comes next
+  \end{enumerate}
+  \vfill
+  {\small Thanks to: people, projects, grants.\hfill \texttt{your.name@university.example}}
+\end{frame}
+
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \bibitem{first} A. Author, \emph{Title of the article}, Journal \textbf{1}, 1 (2000). (example, replace it)
+    \bibitem{second} B. Author, \emph{Title of the book}, Publisher (2000). (example, replace it)
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

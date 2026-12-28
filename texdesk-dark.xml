@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="texdesk-dark" name="TeX Desk dark" version="1.0">
+  <style name="text" foreground="#c9ced8" background="#0f1218"/>
+  <style name="selection" foreground="#ffffff" background="#2c4a72"/>
+  <style name="cursor" foreground="#f0c674"/>
+  <style name="current-line" background="#171c26"/>
+  <style name="line-numbers" foreground="#4a5264" background="#0d0f14"/>
+  <style name="current-line-number" foreground="#c9ced8" background="#171c26"/>
+  <style name="bracket-match" foreground="#ffffff" background="#3a4a66" bold="true"/>
+  <style name="bracket-mismatch" foreground="#ffffff" background="#7a2f36"/>
+  <style name="search-match" foreground="#0d0f14" background="#e3b341"/>
+  <style name="def:comment" foreground="#667085" italic="true"/>
+  <style name="def:keyword" foreground="#7fb4f5"/>
+  <style name="def:type" foreground="#7fb4f5"/>
+  <style name="def:function" foreground="#7fb4f5"/>
+  <style name="def:builtin" foreground="#7fb4f5"/>
+  <style name="def:identifier" foreground="#b9a3f0"/>
+  <style name="def:preprocessor" foreground="#b9a3f0"/>
+  <style name="def:special-char" foreground="#f0a08a"/>
+  <style name="def:string" foreground="#9ccf9c"/>
+  <style name="def:number" foreground="#e8c37e"/>
+  <style name="def:error" foreground="#ff7b72" underline="error"/>
+  <style name="latex:math" foreground="#e8c37e"/>
+  <style name="latex:display-math" foreground="#e8c37e"/>
+  <style name="latex:inline-math" foreground="#e8c37e"/>
+</style-scheme>
